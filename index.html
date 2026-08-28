@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nos données, notre souveraineté — FGI Bénin × ISOC Bénin</title>
+<meta name="description" content="Communication 1 : protection de la vie privée et souveraineté des données à l'ère de l'intelligence artificielle. Support d'intervention destiné aux étudiants, professionnels, enseignants et acteurs de l'écosystème tech du Bénin. FGI Bénin en collaboration avec ISOC Bénin.">
+<meta name="author" content="Mahuvivi Turibio KEKE">
+<meta name="theme-color" content="#0B5D50" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1614" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_BJ">
+<meta property="og:site_name" content="FGI Bénin × ISOC Bénin">
+<meta property="og:title" content="Nos données, notre souveraineté">
+<meta property="og:description" content="Protection de la vie privée et souveraineté des données à l'ère de l'IA — support d'intervention pour l'écosystème tech béninois.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body,h1,h2,h3,h4,p,dl,dd,ol,ul,figure{margin:0}
+  ol[class],ul[class]{list-style:none;padding:0}
+  img,svg{display:block;max-width:100%}
+  button{font:inherit;color:inherit}
+
+:root{
+  --ground:#EEF1EE;
+  --surface:#F8FAF8;
+  --ink:#12211D;
+  --ink-soft:#4A5A52;
+  --ink-faint:#77857D;
+  --rule:#D2DBD5;
+  --green:#0B5D50;
+  --green-wash:#E0EBE6;
+  --on-green:#F4FAF7;
+  --gold:#8F6407;
+  --gold-wash:#F2E9D4;
+  --red:#9A3317;
+  --red-wash:#F4E3DD;
+  --shadow:rgba(18,33,29,.07);
+
+  --step--1:.8125rem;
+  --step-0:1.0625rem;
+  --step-1:1.25rem;
+  --step-2:1.5rem;
+  --step-3:2rem;
+  --step-5:clamp(2.6rem,6.5vw,4.4rem);
+
+  --sans:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#0F1614;
+    --surface:#161F1C;
+    --ink:#E7EDE8;
+    --ink-soft:#A3B2AA;
+    --ink-faint:#7C8B83;
+    --rule:#2A3733;
+    --green:#57C4AC;
+    --green-wash:#13302A;
+    --on-green:#07211B;
+    --gold:#DBA829;
+    --gold-wash:#2C2413;
+    --red:#E4835F;
+    --red-wash:#31201A;
+    --shadow:rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0F1614;
+  --surface:#161F1C;
+  --ink:#E7EDE8;
+  --ink-soft:#A3B2AA;
+  --ink-faint:#7C8B83;
+  --rule:#2A3733;
+  --green:#57C4AC;
+  --green-wash:#13302A;
+  --on-green:#07211B;
+  --gold:#DBA829;
+  --gold-wash:#2C2413;
+  --red:#E4835F;
+  --red-wash:#31201A;
+  --shadow:rgba(0,0,0,.4);
+}
+
+body{
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:var(--step-0);
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:78rem;margin:0 auto;padding:0 clamp(1.1rem,4vw,3rem) 5rem}
+.skip{
+  position:absolute;left:-9999px;top:0;background:var(--green);color:var(--on-green);
+  padding:.6rem 1rem;z-index:20;border-radius:0 0 4px 0;
+}
+.skip:focus{left:0}
+
+/* ---------- barre supérieure ---------- */
+.topbar{
+  position:sticky;top:0;z-index:10;
+  background:color-mix(in srgb,var(--ground) 88%,transparent);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+@supports not (background:color-mix(in srgb,red 50%,transparent)){
+  .topbar{background:var(--ground)}
+}
+.topbar-in{
+  max-width:78rem;margin:0 auto;padding:.7rem clamp(1.1rem,4vw,3rem);
+  display:flex;align-items:center;gap:.6rem 1rem;flex-wrap:wrap;
+}
+.brand{font-family:var(--sans);font-weight:600;font-size:var(--step--1);letter-spacing:.01em}
+.brand .x{color:var(--gold);font-family:var(--mono);margin:0 .35rem}
+.topbar .tag{
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--green);border:1px solid var(--green);border-radius:999px;padding:.24rem .6rem;
+  white-space:nowrap;
+}
+.topbar-actions{margin-left:auto;display:flex;gap:.5rem;align-items:center;flex-shrink:0}
+@media (max-width:30rem){
+  .topbar .tag{display:none}
+  .topbar-in{gap:.5rem}
+  .btn{padding:.35rem .65rem;font-size:.66rem}
+}
+.btn{
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;
+  background:none;border:1px solid var(--rule);border-radius:999px;padding:.4rem .8rem;
+  cursor:pointer;color:var(--ink-soft);
+}
+.btn:hover{border-color:var(--green);color:var(--green)}
+.btn-solid{background:var(--green);border-color:var(--green);color:var(--on-green);text-decoration:none}
+.btn-solid:hover{color:var(--on-green);opacity:.9}
+
+/* ---------- utilitaires ---------- */
+.label{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-faint);font-weight:500;
+}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+h1,h2,h3,h4{font-family:var(--sans);text-wrap:balance;line-height:1.14}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+
+/* ---------- couverture ---------- */
+.cover{padding:clamp(2.5rem,6vw,4.5rem) 0 clamp(2rem,4vw,3rem)}
+.cover-kicker{display:flex;align-items:baseline;gap:.9rem;flex-wrap:wrap}
+.cover-kicker .big{
+  font-family:var(--mono);font-size:var(--step-1);color:var(--gold);font-weight:600;
+  font-variant-numeric:tabular-nums;
+}
+h1{font-size:var(--step-5);font-weight:800;letter-spacing:-.028em;margin:.5rem 0 0;max-width:22ch}
+h1 em{font-style:normal;color:var(--green);display:block}
+.lede{
+  font-size:var(--step-1);color:var(--ink-soft);max-width:56ch;margin-top:1.5rem;
+  border-left:3px solid var(--gold);padding-left:1.1rem;
+}
+.lede strong{color:var(--ink);font-weight:600}
+.byline{margin-top:1.6rem;display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
+.byline .who{font-family:var(--sans);font-weight:600;font-size:var(--step-0)}
+
+.facts{
+  margin:clamp(2.2rem,5vw,3.2rem) 0 0;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));
+  border-top:1px solid var(--rule);
+}
+.fact{padding:1rem 1.4rem 1.1rem 0;border-bottom:1px solid var(--rule)}
+.fact dd{margin:.35rem 0 0;font-family:var(--sans);font-weight:600;font-size:var(--step-0);line-height:1.3}
+.fact dd .sub{
+  display:block;font-family:var(--serif);font-weight:400;font-size:var(--step--1);
+  color:var(--ink-soft);margin-top:.25rem;line-height:1.45;
+}
+
+/* ---------- structure à deux colonnes ---------- */
+.layout{display:grid;gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+.layout > *{min-width:0}
+@media (min-width:64rem){.layout{grid-template-columns:14rem minmax(0,1fr)}}
+
+/* ---------- sommaire latéral ---------- */
+.toc{display:none}
+@media (min-width:64rem){
+  .toc{
+    display:block;position:sticky;top:4.6rem;
+    max-height:calc(100vh - 6rem);overflow-y:auto;
+    padding-right:.5rem;
+  }
+}
+.toc h2{font-size:.68rem;font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);font-weight:500;margin-bottom:.8rem}
+.toc ol{display:flex;flex-direction:column;gap:.1rem}
+.toc a{
+  display:block;padding:.3rem 0 .3rem .7rem;border-left:2px solid var(--rule);
+  font-family:var(--sans);font-size:.82rem;color:var(--ink-soft);text-decoration:none;line-height:1.35;
+}
+.toc a:hover{color:var(--green);border-left-color:var(--green)}
+.toc a[aria-current="true"]{color:var(--green);border-left-color:var(--green);font-weight:600}
+.toc .sub a{padding-left:1.5rem;font-size:.78rem}
+
+/* ---------- sections ---------- */
+.block{
+  display:grid;grid-template-columns:6.5rem minmax(0,1fr);
+  gap:clamp(1rem,3vw,2.2rem);
+  padding:clamp(2rem,4vw,3rem) 0;
+  border-top:1px solid var(--rule);
+  scroll-margin-top:5rem;
+}
+.block > *{min-width:0}
+.spine{display:flex;flex-direction:column;gap:.4rem}
+.spine .mark{
+  font-family:var(--mono);font-size:1.6rem;font-weight:600;color:var(--green);
+  font-variant-numeric:tabular-nums;line-height:1;
+}
+.spine .mark.plain{color:var(--gold);font-size:.82rem;letter-spacing:.13em;text-transform:uppercase;line-height:1.4}
+.spine .time{font-family:var(--mono);font-size:.72rem;color:var(--ink-faint);letter-spacing:.06em}
+.body{max-width:66ch;display:flex;flex-direction:column;gap:1.1rem}
+.body h2{font-size:var(--step-3);font-weight:600;letter-spacing:-.022em}
+.body h3{font-size:var(--step-1);font-weight:600;scroll-margin-top:5rem}
+.body h4{font-size:var(--step-0);font-weight:600}
+
+ul.plain{display:flex;flex-direction:column;gap:.6rem}
+ul.plain li{padding-left:1.35rem;position:relative}
+ul.plain li::before{content:"";position:absolute;left:0;top:.68em;width:.5rem;height:1px;background:var(--gold)}
+ul.risk li::before{background:var(--red);height:2px;top:.62em}
+
+/* ---------- objectifs ---------- */
+.aim-main{background:var(--green-wash);border-radius:4px;padding:1.2rem 1.35rem;display:flex;flex-direction:column;gap:.5rem}
+.aim-main .label{color:var(--green)}
+.aim-main p{font-family:var(--sans);font-size:var(--step-1);font-weight:600;line-height:1.35;letter-spacing:-.015em;text-wrap:balance}
+.aims{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+@media (min-width:38rem){.aims{grid-template-columns:1fr 1fr}}
+.aim{background:var(--surface);padding:1.05rem 1.15rem}
+.aim .label{color:var(--green);margin-bottom:.35rem;display:block}
+.aim p{font-size:var(--step--1);line-height:1.5}
+
+/* ---------- publics ---------- */
+.audience{display:grid;gap:.9rem}
+@media (min-width:42rem){.audience{grid-template-columns:1fr 1fr}}
+.who{
+  background:var(--surface);border:1px solid var(--rule);border-top:2px solid var(--gold);
+  border-radius:3px;padding:1.05rem 1.15rem;display:flex;flex-direction:column;gap:.45rem;
+}
+.who h4{font-size:var(--step-0);font-weight:600;letter-spacing:-.01em}
+.who .label{color:var(--gold)}
+.who p{font-size:var(--step--1);line-height:1.5;color:var(--ink-soft)}
+.who .hook{
+  font-family:var(--serif);font-style:italic;font-size:var(--step--1);color:var(--ink);
+  border-top:1px dashed var(--rule);padding-top:.55rem;margin-top:auto;
+}
+
+/* ---------- prise de parole ---------- */
+.speech{
+  border:1px solid var(--rule);border-left:4px solid var(--gold);border-radius:0 4px 4px 0;
+  background:var(--surface);padding:1.3rem 1.4rem;display:flex;flex-direction:column;gap:.85rem;
+}
+.speech .label{color:var(--gold)}
+.speech p{font-size:var(--step-0);line-height:1.65}
+.speech p:first-of-type::first-letter{
+  font-family:var(--sans);font-weight:800;font-size:2.6rem;line-height:.85;
+  float:left;margin:.12em .45rem 0 0;color:var(--green);
+}
+
+/* ---------- déroulé ---------- */
+.scroll-x{overflow-x:auto}
+.run{width:100%;border-collapse:collapse;font-size:var(--step--1);min-width:34rem}
+.run caption{text-align:left;margin-bottom:.8rem;color:var(--ink-soft);font-size:var(--step--1);line-height:1.5}
+.run th{
+  text-align:left;font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-faint);font-weight:500;padding:0 .8rem .5rem 0;border-bottom:1px solid var(--ink);
+}
+.run td{padding:.62rem .8rem .62rem 0;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.45}
+.run td:first-child{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--green);white-space:nowrap;font-weight:500}
+.run td:nth-child(2){font-family:var(--sans);font-weight:600}
+.run tr:last-child td{border-bottom:1px solid var(--ink)}
+
+/* ---------- questions ---------- */
+.ask{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:1.2rem 1.3rem;box-shadow:0 1px 0 var(--shadow)}
+.ask > .label{display:block;color:var(--gold);margin-bottom:.85rem}
+.ask ol{counter-reset:q;display:flex;flex-direction:column;gap:.75rem}
+.ask li{counter-increment:q;display:flex;gap:.75rem;align-items:flex-start;font-size:var(--step--1);line-height:1.5}
+.ask li::before{
+  content:"Q" counter(q);flex:none;font-family:var(--mono);font-size:.66rem;font-weight:600;
+  color:var(--green);background:var(--green-wash);border-radius:2px;padding:.22rem .38rem;margin-top:.18rem;
+}
+
+/* ---------- exergue ---------- */
+.pull{
+  font-family:var(--sans);font-size:var(--step-2);font-weight:600;letter-spacing:-.018em;line-height:1.28;
+  color:var(--ink);border-left:3px solid var(--green);padding:.15rem 0 .15rem 1.15rem;text-wrap:balance;
+}
+
+/* ---------- mécanisme numéroté ---------- */
+.mech{display:flex;flex-direction:column;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;overflow:hidden;counter-reset:m}
+.mech li{
+  background:var(--surface);padding:.95rem 1.1rem;counter-increment:m;
+  display:grid;grid-template-columns:1.9rem 1fr;gap:.85rem;align-items:baseline;
+}
+.mech li::before{
+  content:counter(m,decimal-leading-zero);font-family:var(--mono);font-size:.8rem;font-weight:600;
+  color:var(--gold);font-variant-numeric:tabular-nums;
+}
+.mech strong{font-family:var(--sans);font-weight:600;display:block;letter-spacing:-.01em}
+.mech span.txt{font-size:var(--step--1);line-height:1.5;color:var(--ink-soft);display:block;margin-top:.2rem}
+
+/* ---------- pratiques interdites ---------- */
+.banned{display:grid;gap:.7rem}
+@media (min-width:44rem){.banned{grid-template-columns:1fr 1fr}}
+.banned li{background:var(--red-wash);border-radius:3px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.3rem}
+.banned b{font-family:var(--sans);font-weight:600;font-size:var(--step--1);color:var(--ink)}
+.banned span{font-size:var(--step--1);line-height:1.45;color:var(--ink-soft)}
+
+/* ---------- jurisprudence ---------- */
+.cases{display:flex;flex-direction:column;gap:.9rem}
+.case{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem;align-items:baseline;border-top:1px solid var(--rule);padding-top:.8rem}
+.chip{
+  font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--green);border:1px solid var(--green);border-radius:2px;padding:.18rem .4rem;
+  justify-self:start;white-space:nowrap;
+}
+.case .txt{font-size:var(--step--1);line-height:1.55}
+.case .txt b{font-family:var(--sans);font-weight:600;font-size:var(--step-0);display:block;margin-bottom:.2rem;letter-spacing:-.01em}
+.case .amount{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--red);font-weight:500}
+
+/* ---------- triptyque ---------- */
+.tech{display:grid;gap:1rem}
+@media (min-width:46rem){.tech{grid-template-columns:repeat(3,1fr)}}
+.card{
+  background:var(--surface);border:1px solid var(--rule);border-top:2px solid var(--green);
+  border-radius:3px;padding:1.1rem 1.15rem;display:flex;flex-direction:column;gap:.55rem;
+}
+.card h4{font-family:var(--mono);font-size:.84rem;font-weight:600;color:var(--green)}
+.card .fr{font-family:var(--sans);font-weight:600;font-size:var(--step-0);letter-spacing:-.012em}
+.card p{font-size:var(--step--1);line-height:1.5;color:var(--ink-soft)}
+.card .img{
+  font-family:var(--serif);font-style:italic;font-size:var(--step--1);color:var(--ink);
+  border-top:1px dashed var(--rule);padding-top:.6rem;margin-top:auto;
+}
+
+/* ---------- débat ---------- */
+.debate{display:grid;gap:1rem}
+@media (min-width:48rem){.debate{grid-template-columns:repeat(3,1fr)}}
+.group{border:1px solid var(--rule);border-radius:4px;padding:1.05rem 1.15rem;background:var(--surface);display:flex;flex-direction:column;gap:.5rem}
+.group .g{font-family:var(--mono);font-size:1.1rem;font-weight:600;line-height:1}
+.group.a{border-top:3px solid var(--green)} .group.a .g{color:var(--green)}
+.group.b{border-top:3px solid var(--red)}  .group.b .g{color:var(--red)}
+.group.c{border-top:3px solid var(--gold)} .group.c .g{color:var(--gold)}
+.group h4{font-size:var(--step-0);font-weight:600;letter-spacing:-.01em}
+.group p{font-size:var(--step--1);line-height:1.5;color:var(--ink-soft)}
+
+/* ---------- activité ---------- */
+.activity{background:var(--gold-wash);border-radius:4px;padding:1.25rem 1.35rem;display:flex;flex-direction:column;gap:.8rem}
+.activity .label{color:var(--gold)}
+.activity h3{font-size:var(--step-1)}
+.steps{padding-left:1.5rem;display:flex;flex-direction:column;gap:.5rem;font-size:var(--step--1);line-height:1.5}
+.steps li::marker{font-family:var(--mono);color:var(--gold);font-weight:600}
+
+/* ---------- message clé ---------- */
+.key{background:var(--green);color:var(--on-green);border-radius:5px;padding:clamp(1.6rem,4vw,2.6rem);display:flex;flex-direction:column;gap:1rem}
+.key .label{color:inherit;opacity:.7}
+.key p{font-family:var(--sans);font-size:var(--step-2);font-weight:600;line-height:1.3;letter-spacing:-.02em;text-wrap:balance}
+.key p.small{font-family:var(--serif);font-size:var(--step-0);font-weight:400;line-height:1.6;opacity:.9;max-width:58ch;letter-spacing:0}
+
+/* ---------- glossaire ---------- */
+.gloss{display:grid;gap:.9rem}
+@media (min-width:40rem){.gloss{grid-template-columns:1fr 1fr;column-gap:2rem}}
+.gloss div{border-top:1px solid var(--rule);padding-top:.6rem}
+.gloss dt{font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--ink)}
+.gloss dd{margin:.28rem 0 0;font-size:var(--step--1);color:var(--ink-soft);line-height:1.5}
+
+/* ---------- repères ---------- */
+.refs{display:flex;flex-direction:column;gap:.85rem}
+.ref{display:grid;grid-template-columns:6.5rem 1fr;gap:.9rem;align-items:baseline;font-size:var(--step--1);line-height:1.5}
+.ref .k{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.note{font-size:var(--step--1);color:var(--ink-soft);line-height:1.55;max-width:62ch;border-left:2px solid var(--red);padding-left:.9rem}
+
+/* ---------- téléchargements ---------- */
+.files{display:grid;gap:.8rem}
+@media (min-width:44rem){.files{grid-template-columns:repeat(3,1fr)}}
+.file{
+  display:flex;flex-direction:column;gap:.45rem;text-decoration:none;color:inherit;
+  background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:1rem 1.1rem;
+  transition:border-color .15s ease;
+}
+.file:hover{border-color:var(--green)}
+.file .ext{font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.1em;color:var(--gold)}
+.file .name{font-family:var(--sans);font-weight:600;font-size:var(--step-0);letter-spacing:-.01em}
+.file .meta{font-size:var(--step--1);color:var(--ink-soft)}
+.file .go{font-family:var(--mono);font-size:.7rem;color:var(--green);margin-top:.2rem}
+
+footer.foot{
+  border-top:2px solid var(--ink);margin-top:2.5rem;padding-top:1.2rem;
+  display:flex;gap:.6rem 2rem;flex-wrap:wrap;align-items:baseline;justify-content:space-between;
+}
+
+@media (max-width:52rem){
+  .block{grid-template-columns:1fr;gap:.9rem}
+  .spine{flex-direction:row;align-items:baseline;gap:.9rem}
+  .ref,.case{grid-template-columns:1fr;gap:.3rem}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+html{scroll-behavior:smooth}
+
+/* ---------- impression ---------- */
+@media print{
+  .topbar,.toc,.skip,#dl{display:none!important}
+  body{background:#fff;color:#000;font-size:10.5pt}
+  .layout{display:block}
+  .block{break-inside:avoid;border-top:1px solid #ccc;padding:1rem 0}
+  .speech,.key,.ask,.card,.activity,.aim-main,.group{break-inside:avoid}
+  .key{background:#fff;color:#000;border:1px solid #000}
+  a{color:#000;text-decoration:none}
+  h1{font-size:26pt}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <span class="brand">FGI Bénin<span class="x">&times;</span>ISOC Bénin</span>
+    <span class="tag">Communication 1</span>
+    <div class="topbar-actions">
+      <a class="btn btn-solid" href="#telechargements">Télécharger</a>
+      <button class="btn" id="theme" type="button" aria-live="polite">Thème</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<header class="cover">
+  <div class="cover-kicker">
+    <span class="big">01</span>
+    <span class="label">Intelligence artificielle &amp; gouvernance de l&rsquo;Internet</span>
+  </div>
+
+  <h1>Nos données,<em>notre souveraineté</em></h1>
+
+  <p class="lede">Protection de la vie privée et souveraineté des données à l&rsquo;ère de l&rsquo;intelligence
+  artificielle. Support d&rsquo;intervention devant les étudiants, professionnels, enseignants et
+  acteurs de l&rsquo;écosystème tech du Bénin :
+  <strong>les données personnelles sont une ressource stratégique</strong>, et leur protection est au
+  cœur d&rsquo;un Internet libre, responsable et respectueux des droits humains.</p>
+
+  <p class="byline">
+    <span class="label">Présenté par</span>
+    <span class="who">Mahuvivi Turibio KEKE</span>
+  </p>
+
+  <dl class="facts">
+    <div class="fact"><dt class="label">Format</dt><dd>Communication en salle<span class="sub">Exposé, cas pratiques et débat</span></dd></div>
+    <div class="fact"><dt class="label">Durée</dt><dd><span class="num">60</span> minutes<span class="sub">version courte de 45 min possible</span></dd></div>
+    <div class="fact"><dt class="label">Public</dt><dd>Public mixte<span class="sub">Étudiants, professionnels, enseignants et acteurs tech — aucun prérequis</span></dd></div>
+    <div class="fact"><dt class="label">Cadre</dt><dd>Rencontre de la commune<span class="sub">Droits humains et gouvernance numérique</span></dd></div>
+  </dl>
+</header>
+
+<div class="layout">
+
+  <nav class="toc" aria-label="Sommaire">
+    <h2>Sommaire</h2>
+    <ol>
+      <li><a href="#contexte">Contexte de la rencontre</a></li>
+      <li><a href="#objectifs">Objectifs pédagogiques</a></li>
+      <li><a href="#publics">À qui cela s&rsquo;adresse</a></li>
+      <li><a href="#ouverture">Discours d&rsquo;ouverture</a></li>
+      <li><a href="#deroule">Déroulé de la séance</a></li>
+      <li><a href="#module-1">1 · Aspiration des données</a></li>
+      <li><a href="#module-2">2 · Surveillance algorithmique</a></li>
+      <li><a href="#module-3">3 · IA et confidentialité</a></li>
+      <li><a href="#debat">Le débat des jeunes</a></li>
+      <li><a href="#conclusion">Appel à l&rsquo;action</a></li>
+      <li><a href="#glossaire">Glossaire</a></li>
+      <li><a href="#reperes">Cadres de référence</a></li>
+      <li><a href="#telechargements">Téléchargements</a></li>
+    </ol>
+  </nav>
+
+  <main id="contenu">
+
+  <section class="block" id="contexte">
+    <div class="spine"><span class="mark plain">Contexte</span></div>
+    <div class="body">
+      <h2>Pourquoi cette rencontre, ici et maintenant</h2>
+      <p>Autour du thème <strong>protection de la vie privée, liberté d&rsquo;expression et accès à
+      l&rsquo;information</strong>, les jeunes de la commune se sont réunis pour placer les droits humains
+      au cœur de la gouvernance numérique. En présence du <strong>FGI Bénin</strong>, organe
+      initiateur, en collaboration avec <strong>ISOC Bénin</strong>, cette rencontre ouvre un espace
+      de réflexion et d&rsquo;action.</p>
+      <p>Elle rappelle que bâtir un Internet inclusif et responsable, c&rsquo;est défendre nos libertés
+      fondamentales et renforcer la cohésion sociale. L&rsquo;intelligence artificielle n&rsquo;est pas un sujet
+      à part dans ce programme : elle est aujourd&rsquo;hui le lieu où ces questions se jouent
+      concrètement, parce qu&rsquo;elle fonctionne avec nos données.</p>
+      <p class="pull">À l&rsquo;heure où l&rsquo;IA transforme notre manière d&rsquo;apprendre, de communiquer et de
+      décider, une question devient incontournable : que deviennent nos données lorsque nous
+      utilisons l&rsquo;IA ?</p>
+    </div>
+  </section>
+
+  <section class="block" id="objectifs">
+    <div class="spine"><span class="mark plain">Objectifs</span></div>
+    <div class="body">
+      <h2>Ce que les participants sauront faire en sortant</h2>
+      <div class="aim-main">
+        <span class="label">Objectif général</span>
+        <p>Sensibiliser les acteurs de l&rsquo;écosystème numérique béninois — étudiants, professionnels,
+        enseignants — aux enjeux de la souveraineté des données, de la protection de la vie privée
+        et de l&rsquo;éthique de l&rsquo;IA, afin d&rsquo;en faire des acteurs responsables de l&rsquo;Internet inclusif
+        de demain.</p>
+      </div>
+      <div class="aims">
+        <div class="aim">
+          <span class="label">Comprendre</span>
+          <p>Expliquer d&rsquo;où viennent les données qui entraînent une IA, et pourquoi « public sur
+          Internet » ne veut pas dire « libre de droit ».</p>
+        </div>
+        <div class="aim">
+          <span class="label">Identifier</span>
+          <p>Reconnaître les dérives de la surveillance algorithmique : collecte biométrique
+          invisible, notation sociale, détection d&rsquo;émotions, profilage, biais.</p>
+        </div>
+        <div class="aim">
+          <span class="label">Nommer</span>
+          <p>Citer trois approches de <em>Privacy by Design</em> : apprentissage fédéré,
+          confidentialité différentielle, traitement local.</p>
+        </div>
+        <div class="aim">
+          <span class="label">Agir</span>
+          <p>Argumenter en débat et poser un geste concret de protection, en reliant ce geste aux
+          droits humains défendus par la gouvernance de l&rsquo;Internet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="publics">
+    <div class="spine"><span class="mark plain">Publics</span></div>
+    <div class="body">
+      <h2>À qui cela s&rsquo;adresse, et pour quoi faire</h2>
+      <p>La salle réunit des profils très différents. Chacun n&rsquo;a pas le même levier d&rsquo;action sur la
+      protection des données, et l&rsquo;intervention gagne à nommer explicitement ces quatre leviers.</p>
+      <div class="audience">
+        <article class="who">
+          <span class="label">Étudiants</span>
+          <h4>Ceux qui construiront les systèmes de demain</h4>
+          <p>Ils sont à la fois les plus exposés — vies numériques denses, données massivement
+          publiées — et les futurs concepteurs. Ce sont eux qui décideront, dans cinq ans, si un
+          modèle est entraîné sur des données consenties.</p>
+          <p class="hook">Levier : choisir ses jeux de données, dès les projets d&rsquo;école.</p>
+        </article>
+        <article class="who">
+          <span class="label">Professionnels</span>
+          <h4>Développeurs, data scientists, responsables produit</h4>
+          <p>Ils décident concrètement de l&rsquo;architecture : où résident les données, ce qui remonte
+          au serveur, ce qui est journalisé. Le <em>Privacy by Design</em> n&rsquo;est pour eux ni une
+          idée ni une contrainte, mais un choix technique documentable.</p>
+          <p class="hook">Levier : minimisation, provenance, traitement local.</p>
+        </article>
+        <article class="who">
+          <span class="label">Enseignants</span>
+          <h4>Ceux qui décident de ce qui entre en classe</h4>
+          <p>Ils arbitrent les outils numériques introduits dans les établissements et transmettent
+          les réflexes. La détection d&rsquo;émotions en milieu éducatif les concerne directement, en tant
+          que cible potentielle du déploiement.</p>
+          <p class="hook">Levier : exiger la conformité des outils avant leur adoption.</p>
+        </article>
+        <article class="who">
+          <span class="label">Écosystème tech</span>
+          <h4>Startups, hébergeurs, institutions, société civile</h4>
+          <p>Ils fixent le cadre : offre d&rsquo;hébergement local, politiques internes, plaidoyer,
+          régulation. La souveraineté des données béninoises se joue à ce niveau, avant d&rsquo;être une
+          question technique.</p>
+          <p class="hook">Levier : héberger, réguler, documenter, former.</p>
+        </article>
+      </div>
+      <p class="pull">La même question traverse les quatre profils : qui décide de l&rsquo;usage de nos
+      données, et sur quelle base ?</p>
+    </div>
+  </section>
+
+  <section class="block" id="ouverture">
+    <div class="spine"><span class="mark plain">Ouverture</span><span class="time">5 min</span></div>
+    <div class="body">
+      <h2>Discours d&rsquo;accroche</h2>
+      <div class="speech">
+        <span class="label">À lire par l&rsquo;animateur</span>
+        <p>Chers étudiants, chers professionnels, chers enseignants, chers acteurs de l&rsquo;écosystème
+        numérique béninois, bonjour. Aujourd&rsquo;hui, nous nous réunissons
+        sous l&rsquo;impulsion du FGI Bénin et d&rsquo;ISOC Bénin pour parler d&rsquo;un sujet qui façonne notre
+        présent et décidera de notre avenir : l&rsquo;intelligence artificielle.</p>
+        <p>Bâtir un Internet inclusif et responsable, c&rsquo;est avant tout défendre nos libertés
+        fondamentales et renforcer notre cohésion sociale au niveau local. L&rsquo;IA offre des
+        opportunités extraordinaires pour l&rsquo;Afrique et le Bénin, mais elle ne doit pas se développer
+        aux dépens de nos droits humains, de notre vie privée et de notre souveraineté. Ensemble,
+        explorons comment nous pouvons garder le contrôle de nos données et exiger une technologie
+        éthique.</p>
+      </div>
+      <p class="pull">Que deviennent nos données lorsque nous utilisons l&rsquo;IA ?</p>
+    </div>
+  </section>
+
+  <section class="block" id="deroule">
+    <div class="spine"><span class="mark plain">Déroulé</span><span class="time">60 min</span></div>
+    <div class="body">
+      <h2>Minutage de la séance</h2>
+      <div class="scroll-x">
+        <table class="run">
+          <caption>Les trois modules sont numérotés 1 à 3 et détaillés ci-dessous ; les numéros de la
+          colonne de gauche correspondent à cet ordre de passage.</caption>
+          <thead>
+            <tr><th scope="col">Temps</th><th scope="col">Séquence</th><th scope="col">Intention</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>00 – 05</td><td>Ouverture</td><td>Discours d&rsquo;accroche et question ouverte : qui a utilisé une IA cette semaine, et pour quoi faire ?</td></tr>
+            <tr><td>05 – 17</td><td>1 · Aspiration massive des données</td><td>Comprendre le scraping, le consentement et le cadre juridique</td></tr>
+            <tr><td>17 – 30</td><td>2 · Surveillance algorithmique</td><td>Nommer les pratiques interdites et analyser un cas réel</td></tr>
+            <tr><td>30 – 42</td><td>3 · IA axée sur la confidentialité</td><td>Découvrir le Privacy by Design et trois technologies</td></tr>
+            <tr><td>42 – 56</td><td>Débat des jeunes</td><td>Trois groupes, trois intérêts : négocier un compromis</td></tr>
+            <tr><td>56 – 60</td><td>Conclusion</td><td>Appel à l&rsquo;action et engagement individuel</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Version courte de 45 minutes</h3>
+      <p>Si le créneau est réduit, conserver l&rsquo;ouverture et les trois modules dans leur ossature, et
+      retirer dans cet ordre : le cas des États-Unis (module 1), l&rsquo;étude de cas italienne (module 2),
+      puis ramener le débat à 8 minutes avec deux groupes seulement, A et B, l&rsquo;intervenant tenant le
+      rôle de médiateur.</p>
+    </div>
+  </section>
+
+  <section class="block" id="module-1">
+    <div class="spine"><span class="mark">1</span><span class="time">12 min</span></div>
+    <div class="body">
+      <h2>L&rsquo;aspiration massive des données</h2>
+
+      <h3>Le constat technique</h3>
+      <p>Le développement des grands modèles de langage repose sur l&rsquo;ingestion de volumes
+      gigantesques de données textuelles et multimédias collectées sur le web par
+      <strong>aspiration massive</strong> — le <em>web scraping</em>. Nos publications, nos photos de
+      profil, nos commentaires sur les forums et jusqu&rsquo;à nos travaux d&rsquo;école sont quotidiennement
+      aspirés.</p>
+      <p>Le problème éthique tient en trois mots : cette collecte se fait presque toujours
+      <strong>sans consentement préalable, sans transparence et sans information</strong> sur la
+      manière dont nos données servent à entraîner des modèles commerciaux.</p>
+
+      <div class="ask">
+        <span class="label">Questions posées aux participants</span>
+        <ol>
+          <li>Une photo publiée sur Internet peut-elle être utilisée pour entraîner une IA sans notre accord ?</li>
+          <li>Qui possède les données que nous publions sur les réseaux sociaux ?</li>
+          <li>Peut-on utiliser une conversation, une voix ou une image pour entraîner une IA sans le consentement de la personne concernée ?</li>
+          <li>Comment concilier innovation technologique et respect de la vie privée ?</li>
+        </ol>
+      </div>
+
+      <p class="pull">Ce qui est public sur Internet n&rsquo;est pas libre de droit.</p>
+
+      <h3>Le cadre juridique européen</h3>
+      <p>En Europe, le RGPD et le règlement sur l&rsquo;intelligence artificielle encadrent désormais cette
+      collecte. Un développeur qui invoque l&rsquo;<strong>intérêt légitime</strong> pour aspirer des
+      données personnelles doit passer un test en trois étapes.</p>
+      <ol class="mech">
+        <li><span><strong>Légalité et clarté</strong><span class="txt">L&rsquo;objectif poursuivi doit être réel et précisément défini, non spéculatif.</span></span></li>
+        <li><span><strong>Nécessité</strong><span class="txt">L&rsquo;aspiration doit être indispensable. S&rsquo;il existe des alternatives moins intrusives, comme des données synthétiques, le scraping de données réelles n&rsquo;est pas justifié.</span></span></li>
+        <li><span><strong>Équilibre des droits</strong><span class="txt">Les attentes raisonnables des personnes doivent être respectées. Personne ne s&rsquo;attend à ce que sa publication personnelle serve à entraîner une IA commerciale sans le savoir.</span></span></li>
+      </ol>
+
+      <h3>Des sanctions et des contentieux qui font jurisprudence</h3>
+      <div class="cases">
+        <div class="case">
+          <span class="chip">Pays-Bas</span>
+          <span class="txt"><b>Clearview AI — reconnaissance faciale</b>
+          Amende de <span class="amount">30,5 M€</span> prononcée par l&rsquo;autorité néerlandaise pour
+          avoir constitué une base de données de reconnaissance faciale à partir de milliards de
+          photos publiques aspirées sans consentement.</span>
+        </div>
+        <div class="case">
+          <span class="chip">Italie</span>
+          <span class="txt"><b>Clearview AI — même dossier, autre régulateur</b>
+          Amende de <span class="amount">20 M€</span> prononcée par le Garante, preuve que plusieurs
+          autorités nationales peuvent sanctionner une même pratique.</span>
+        </div>
+        <div class="case">
+          <span class="chip">États-Unis</span>
+          <span class="txt"><b>Entraînement sur des sources illicites</b>
+          La justice américaine restreint de plus en plus l&rsquo;entraînement de modèles sur des corpus
+          d&rsquo;origine illicite : l&rsquo;usage transformatif peut être admis, l&rsquo;acquisition illicite du
+          corpus ne l&rsquo;est pas.</span>
+        </div>
+        <div class="case">
+          <span class="chip">États-Unis</span>
+          <span class="txt"><b>Toute la chaîne devient responsable</b>
+          Les fournisseurs d&rsquo;infrastructures de <em>proxy</em>, qui aident à masquer les robots de
+          collecte, sont désormais attraits en justice comme co-défendeurs : la responsabilité ne
+          s&rsquo;arrête plus au seul développeur du modèle.</span>
+        </div>
+      </div>
+
+      <h3>Les bons réflexes, dès aujourd&rsquo;hui</h3>
+      <ul class="plain">
+        <li><strong>Respecter les signaux d&rsquo;opposition.</strong> Un site web ou un créateur de contenu peut interdire explicitement l&rsquo;aspiration par les robots d&rsquo;IA via les fichiers <span class="num">robots.txt</span> ou <span class="num">ai.txt</span> ; ces signaux doivent être respectés.</li>
+        <li><strong>Minimiser les données.</strong> Avant de constituer un jeu de données, retirer toute information identifiante — noms, adresses électroniques, géolocalisation — pour éviter les fuites.</li>
+        <li><strong>Documenter la provenance.</strong> Savoir dire d&rsquo;où vient chaque donnée est la première condition d&rsquo;une IA défendable.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="module-2">
+    <div class="spine"><span class="mark">2</span><span class="time">13 min</span></div>
+    <div class="body">
+      <h2>La surveillance algorithmique et ses dérives</h2>
+      <p>La surveillance algorithmique, c&rsquo;est l&rsquo;usage de l&rsquo;IA et des caméras pour analyser,
+      catégoriser ou surveiller les comportements des citoyens, en temps réel ou en différé, dans
+      l&rsquo;espace public comme sur les réseaux. Ces technologies ont des usages légitimes — sécurité,
+      recherche de personnes disparues, authentification — mais certaines pratiques franchissent une
+      ligne rouge.</p>
+
+      <h3>Cinq pratiques interdites en Europe</h3>
+      <p>Depuis février 2025, la législation européenne prohibe plusieurs usages de l&rsquo;IA jugés
+      contraires aux droits humains fondamentaux. Ce catalogue sert de référence mondiale et
+      constitue un bon outil de discussion, ici aussi.</p>
+      <ul class="banned">
+        <li><b>Aspiration non ciblée d&rsquo;images faciales</b><span>Collecte massive de visages sur le web ou depuis la vidéosurveillance pour alimenter des bases de reconnaissance faciale.</span></li>
+        <li><b>Détection des émotions à l&rsquo;école et au travail</b><span>Deviner par IA si un élève suit le cours ou si un employé est stressé : jugé trop intrusif.</span></li>
+        <li><b>Notation sociale</b><span>Classer les personnes selon leur comportement social pour leur accorder ou leur refuser des droits.</span></li>
+        <li><b>Catégorisation biométrique sensible</b><span>Déduire de données biométriques les opinions politiques ou religieuses, l&rsquo;origine ethnique ou l&rsquo;orientation sexuelle.</span></li>
+        <li><b>Identification biométrique à distance en temps réel</b><span>Interdite aux forces de l&rsquo;ordre dans l&rsquo;espace public, sauf exceptions strictement encadrées : recherche de victime d&rsquo;enlèvement, menace imminente.</span></li>
+      </ul>
+
+      <h3>Étude de cas : la controverse italienne</h3>
+      <p>En Italie, un projet de décret d&rsquo;application prévoyait de collecter et conserver pendant
+      sept jours les données biométriques de tous les citoyens traversant certains espaces publics
+      sensibles — places, stades, manifestations — afin de pouvoir les analyser après coup en cas
+      d&rsquo;infraction pénale.</p>
+      <p>L&rsquo;autorité italienne de protection des données et des parlementaires européens ont
+      immédiatement tiré la sonnette d&rsquo;alarme, dénonçant un dispositif de
+      <strong>surveillance de masse déguisée</strong>. Le point à retenir n&rsquo;est pas
+      l&rsquo;anecdote italienne : c&rsquo;est que même dans un cadre juridique protecteur, une exception peut
+      être introduite par un texte d&rsquo;application, et que seule une vigilance citoyenne permanente
+      empêche la sécurité de devenir le prétexte d&rsquo;une restriction des libertés.</p>
+
+      <p class="pull">Peut-on encore se sentir libre si chaque clic, chaque visage et chaque
+      comportement peuvent être analysés ?</p>
+      <p>Cette question relie les trois axes de la rencontre : la surveillance atteint la vie privée,
+      mais aussi la liberté d&rsquo;expression — on s&rsquo;exprime moins librement quand on se sait observé — et
+      l&rsquo;accès à l&rsquo;information, quand le profilage décide de ce que chacun voit.</p>
+    </div>
+  </section>
+
+  <section class="block" id="module-3">
+    <div class="spine"><span class="mark">3</span><span class="time">12 min</span></div>
+    <div class="body">
+      <h2>L&rsquo;IA axée sur la confidentialité</h2>
+      <p>Face à ces risques, la technologie offre des solutions qui intègrent la protection des
+      données directement dans l&rsquo;architecture des systèmes : c&rsquo;est l&rsquo;approche
+      <strong>Privacy by Design</strong>. La vie privée devient un paramètre de conception, non une
+      option à cocher après coup.</p>
+
+      <div class="tech">
+        <article class="card">
+          <h4>Federated Learning</h4>
+          <span class="fr">Apprentissage fédéré</span>
+          <p>Les données brutes restent sur chaque appareil ; seules des mises à jour de calcul
+          remontent vers le serveur, qui améliore le modèle sans jamais voir les données.</p>
+          <p class="img">Le professeur corrige sans ramasser les cahiers.</p>
+        </article>
+        <article class="card">
+          <h4>Differential Privacy</h4>
+          <span class="fr">Confidentialité différentielle</span>
+          <p>Un bruit mathématique calibré est injecté avant le partage : la tendance du groupe reste
+          lisible, l&rsquo;individu redevient non identifiable.</p>
+          <p class="img">On voit la foule, pas les visages.</p>
+        </article>
+        <article class="card">
+          <h4>Edge AI</h4>
+          <span class="fr">Traitement local</span>
+          <p>Le calcul s&rsquo;exécute sur le téléphone ou la caméra locale : la donnée sensible ne voyage
+          plus vers des serveurs situés à l&rsquo;étranger.</p>
+          <p class="img">La donnée reste à la maison.</p>
+        </article>
+      </div>
+
+      <h3>Apprentissage fédéré : comment ça marche</h3>
+      <p>Dans l&rsquo;apprentissage classique, toutes les données doivent être envoyées vers un serveur
+      central. L&rsquo;apprentissage fédéré renverse ce schéma en trois temps.</p>
+      <ol class="mech">
+        <li><span><strong>Les données restent sur place</strong><span class="txt">Téléphones des utilisateurs, postes d&rsquo;une entreprise, serveurs d&rsquo;un hôpital local : chaque appareil garde ses données brutes à l&rsquo;abri.</span></span></li>
+        <li><span><strong>Chaque appareil apprend localement</strong><span class="txt">Il entraîne sa part du modèle sur ses propres données, puis n&rsquo;envoie que des mises à jour de calcul — les poids ou gradients.</span></span></li>
+        <li><span><strong>Le serveur assemble</strong><span class="txt">Il agrège ces mises à jour pour améliorer le modèle global, sans avoir jamais accédé à une seule donnée personnelle.</span></span></li>
+      </ol>
+      <p>Exemple à donner en salle : le dictionnaire prédictif du clavier de votre téléphone
+      s&rsquo;améliore grâce aux saisies de milliers d&rsquo;utilisateurs, sans que vos messages personnels ne
+      quittent jamais l&rsquo;appareil.</p>
+
+      <h3>Confidentialité différentielle : le bouclier mathématique</h3>
+      <p>Même en ne partageant que des mises à jour de modèle, des attaquants expérimentés peuvent
+      tenter de reconstruire les données d&rsquo;origine — ce sont les <em>attaques par inversion de
+      gradient</em>. La confidentialité différentielle répond à cette menace en injectant un bruit
+      calculé dans les données ou les mises à jour avant leur partage : les pistes individuelles sont
+      brouillées, tandis que l&rsquo;IA continue d&rsquo;apprendre les tendances générales du groupe.</p>
+      <p>Une piste complémentaire mérite d&rsquo;être citée : l&rsquo;<strong>adaptation à bas rang</strong>
+      (LoRA), qui fige les paramètres d&rsquo;origine du modèle et n&rsquo;entraîne que de petites matrices
+      additionnelles, limite naturellement la mémorisation d&rsquo;informations sensibles, à moindre coût
+      de calcul.</p>
+
+      <h3>Edge AI et souveraineté</h3>
+      <p>Exécuter les calculs sur de petites puces embarquées — dans un téléphone, une caméra, un
+      capteur — évite que les données ne traversent Internet vers des serveurs situés dans d&rsquo;autres
+      pays. C&rsquo;est un levier direct de <strong>souveraineté numérique</strong> : où sont hébergées les
+      données des Béninois, qui les traite, et sous quelles règles ? Pour tenir sur de petits
+      appareils, ces modèles subissent des compressions — quantification, élagage — et les ingénieurs
+      doivent rester attentifs aux vulnérabilités matérielles que cela peut ouvrir.</p>
+
+      <p class="pull">Une IA performante ne devrait pas avoir besoin de sacrifier notre vie privée.</p>
+    </div>
+  </section>
+
+  <section class="block" id="debat">
+    <div class="spine"><span class="mark plain">Débat</span><span class="time">14 min</span></div>
+    <div class="body">
+      <h2>Le débat des jeunes</h2>
+      <p>La salle est divisée en trois groupes, chacun représentant un acteur de la commune. Chaque
+      groupe dispose de quatre minutes de préparation, puis de deux minutes de plaidoirie ; le
+      groupe C conclut en proposant un compromis.</p>
+      <div class="debate">
+        <article class="group a">
+          <span class="g">A</span>
+          <h4>Citoyens, étudiants et usagers</h4>
+          <p>Défendre le droit à la vie privée, le droit d&rsquo;étudier et de travailler sans être soumis
+          à une IA de détection d&rsquo;émotions, et refuser l&rsquo;aspiration de leurs données sans
+          consentement.</p>
+        </article>
+        <article class="group b">
+          <span class="g">B</span>
+          <h4>Police municipale et autorités locales</h4>
+          <p>Obtenir la vidéosurveillance intelligente et le stockage biométrique préventif pour
+          lutter contre la délinquance dans la commune.</p>
+        </article>
+        <article class="group c">
+          <span class="g">C</span>
+          <h4>FGI Bénin et ISOC Bénin — médiateurs</h4>
+          <p>Proposer des compromis techniques — Privacy by Design, apprentissage fédéré,
+          anonymisation à la source sur les caméras — pour garantir la sécurité sans sacrifier les
+          droits humains.</p>
+        </article>
+      </div>
+      <div class="activity">
+        <span class="label">Variante — 7 minutes</span>
+        <h3>Mon empreinte de données</h3>
+        <ol class="steps">
+          <li>Chaque participant note sur un papier <strong>trois données</strong> qu&rsquo;il a partagées en ligne cette semaine.</li>
+          <li>En binôme : pour chaque donnée, répondre à « qui peut y accéder aujourd&rsquo;hui ? »</li>
+          <li>Trois binômes restituent ; l&rsquo;intervenant classe les réponses en <em>nécessaire</em> ou <em>évitable</em>.</li>
+          <li>Chacun s&rsquo;engage sur <strong>un geste</strong> à poser le soir même : vérifier les permissions d&rsquo;une application, retirer une photo, activer la double authentification.</li>
+        </ol>
+      </div>
+      <p>Distribuer les rôles au hasard : un participant qui défend la police municipale comprend
+      mieux le dilemme qu&rsquo;un participant à qui l&rsquo;on donne raison d&rsquo;avance.</p>
+    </div>
+  </section>
+
+  <section class="block" id="conclusion">
+    <div class="spine"><span class="mark plain">Conclusion</span><span class="time">4 min</span></div>
+    <div class="body">
+      <h2>Appel à l&rsquo;action</h2>
+      <div class="speech">
+        <span class="label">À lire par l&rsquo;animateur</span>
+        <p>Bâtir un Internet inclusif et responsable au Bénin commence par notre propre culture
+        numérique. Nous devons refuser de considérer la surveillance de masse ou
+        l&rsquo;aspiration incontrôlée de nos vies numériques comme une fatalité.</p>
+        <p>En tant que citoyens, et pour beaucoup d&rsquo;entre vous en tant que concepteurs de ces
+        systèmes, vous avez le droit d&rsquo;exiger — et le pouvoir d&rsquo;imposer — que les technologies
+        déployées dans nos écoles, nos entreprises, nos espaces publics et nos applications
+        respectent les principes du
+        <em>Privacy by Design</em>, de la souveraineté locale des données et de la transparence.
+        Soutenez les initiatives du FGI Bénin et d&rsquo;ISOC Bénin : devenez les ambassadeurs de vos
+        propres droits numériques.</p>
+      </div>
+      <div class="key">
+        <span class="label">Message clé</span>
+        <p>L&rsquo;avenir de l&rsquo;intelligence artificielle ne doit pas être défini seulement par ce qu&rsquo;elle
+        peut faire, mais aussi par ce qu&rsquo;elle doit respecter.</p>
+        <p class="small">Construire une IA responsable, c&rsquo;est construire un numérique où l&rsquo;innovation
+        protège les personnes, où les données restent sous contrôle, et où les droits humains
+        demeurent au cœur de la technologie.</p>
+      </div>
+      <h3>Les trois phrases à retenir</h3>
+      <ul class="plain">
+        <li>Mes données ont de la valeur : ce sont elles qui font fonctionner l&rsquo;IA.</li>
+        <li>Public ne veut pas dire libre de droit.</li>
+        <li>La vie privée se protège dès la conception, et par mes propres gestes.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="glossaire">
+    <div class="spine"><span class="mark plain">Glossaire</span></div>
+    <div class="body">
+      <h2>Le vocabulaire de la séance</h2>
+      <dl class="gloss">
+        <div><dt>Web scraping</dt><dd>Collecte automatisée, par un programme, d&rsquo;informations publiées sur des sites web.</dd></div>
+        <div><dt>LLM</dt><dd><em>Large Language Model</em> — grand modèle de langage entraîné sur d&rsquo;immenses volumes de textes.</dd></div>
+        <div><dt>robots.txt / ai.txt</dt><dd>Fichiers placés à la racine d&rsquo;un site pour indiquer aux robots, dont ceux d&rsquo;IA, ce qu&rsquo;ils ne doivent pas collecter.</dd></div>
+        <div><dt>Intérêt légitime</dt><dd>Base légale invoquée pour traiter des données sans consentement ; elle exige un test d&rsquo;équilibre documenté.</dd></div>
+        <div><dt>Donnée biométrique</dt><dd>Donnée issue du corps permettant d&rsquo;identifier une personne : visage, empreinte, voix, iris.</dd></div>
+        <div><dt>Notation sociale</dt><dd>Classement des personnes selon leur comportement social, servant à leur accorder ou refuser des droits.</dd></div>
+        <div><dt>Profilage</dt><dd>Traitement automatisé visant à évaluer ou prédire des caractéristiques d&rsquo;une personne.</dd></div>
+        <div><dt>Biais algorithmique</dt><dd>Erreur systématique d&rsquo;un modèle, qui désavantage certains groupes de personnes.</dd></div>
+        <div><dt>Privacy by Design</dt><dd>Protection de la vie privée intégrée dès la conception d&rsquo;un système, et active par défaut.</dd></div>
+        <div><dt>Inversion de gradient</dt><dd>Attaque cherchant à reconstruire les données d&rsquo;origine à partir des mises à jour d&rsquo;un modèle.</dd></div>
+        <div><dt>LoRA</dt><dd><em>Low-Rank Adaptation</em> — méthode d&rsquo;adaptation qui fige le modèle d&rsquo;origine et n&rsquo;entraîne que de petites matrices.</dd></div>
+        <div><dt>Quantification / élagage</dt><dd>Compressions qui allègent un modèle pour le faire tenir sur un petit appareil.</dd></div>
+        <div><dt>Souveraineté des données</dt><dd>Capacité d&rsquo;un pays et de ses citoyens à décider où sont stockées leurs données et qui peut les utiliser.</dd></div>
+        <div><dt>Consentement</dt><dd>Accord libre, éclairé, spécifique et révocable, donné pour un usage précis de ses données.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block" id="reperes">
+    <div class="spine"><span class="mark plain">Repères</span></div>
+    <div class="body">
+      <h2>Cadres de référence à citer</h2>
+      <div class="refs">
+        <div class="ref"><span class="k">Bénin</span><span>Le code du numérique encadre la protection des données à caractère personnel ; l&rsquo;autorité nationale de protection des données est l&rsquo;interlocuteur en cas d&rsquo;atteinte.</span></div>
+        <div class="ref"><span class="k">Europe</span><span>RGPD et règlement européen sur l&rsquo;intelligence artificielle, dont les pratiques prohibées listées au module 2 ; lignes directrices du Comité européen de la protection des données sur le scraping et l&rsquo;IA générative.</span></div>
+        <div class="ref"><span class="k">Afrique</span><span>Convention de l&rsquo;Union africaine sur la cybersécurité et la protection des données à caractère personnel, dite convention de Malabo.</span></div>
+        <div class="ref"><span class="k">Droits humains</span><span>Déclaration universelle des droits de l&rsquo;homme : article 12 (vie privée) et article 19 (liberté d&rsquo;opinion et d&rsquo;expression, accès à l&rsquo;information).</span></div>
+        <div class="ref"><span class="k">Écosystème</span><span>Forum sur la gouvernance de l&rsquo;Internet (FGI / IGF) et Internet Society : des espaces multi-acteurs où les jeunes ont voix au chapitre.</span></div>
+      </div>
+      <p class="note">Avant diffusion officielle : joindre la liste de sources en annexe et faire
+      confirmer par le FGI Bénin les intitulés exacts, les numéros d&rsquo;articles, les dates et les
+      montants d&rsquo;amendes cités. Les affaires judiciaires en cours peuvent évoluer entre la
+      préparation et la tenue de la séance.</p>
+    </div>
+  </section>
+
+  <section class="block" id="telechargements">
+    <div class="spine"><span class="mark plain">Fichiers</span></div>
+    <div class="body" id="dl">
+      <h2>Télécharger le support</h2>
+      <p>Les trois formats reprennent exactement le même contenu que cette page.</p>
+      <div class="files">
+        <a class="file" href="/telechargements/Communication-1-IA-FGI-Benin.pptx" download>
+          <span class="ext">PPTX</span>
+          <span class="name">Diaporama</span>
+          <span class="meta">23 diapositives 16:9, notes de l&rsquo;intervenant · 94 Ko</span>
+          <span class="go">Télécharger &rarr;</span>
+        </a>
+        <a class="file" href="/telechargements/Communication-1-IA-FGI-Benin.docx" download>
+          <span class="ext">DOCX</span>
+          <span class="name">Document Word</span>
+          <span class="meta">14 pages A4, sommaire paginé, éditable · 24 Ko</span>
+          <span class="go">Télécharger &rarr;</span>
+        </a>
+        <a class="file" href="/telechargements/Communication-1-IA-FGI-Benin.pdf">
+          <span class="ext">PDF</span>
+          <span class="name">Version imprimable</span>
+          <span class="meta">14 pages A4, prêt à distribuer · 415 Ko</span>
+          <span class="go">Ouvrir &rarr;</span>
+        </a>
+      </div>
+      <p class="note">Cette page est également imprimable directement depuis le navigateur : la barre
+      de navigation, le sommaire latéral et cette section sont automatiquement masqués.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span class="label">FGI Bénin &times; ISOC Bénin — Communication 1 · Mahuvivi Turibio KEKE</span>
+    <span class="label">Vie privée · Liberté d&rsquo;expression · Accès à l&rsquo;information</span>
+  </footer>
+
+  </main>
+</div>
+</div>
+
+<script>
+(function () {
+  /* ---- thème : système par défaut, choix explicite mémorisé ---- */
+  var root = document.documentElement;
+  var btn = document.getElementById('theme');
+  var KEY = 'fgi-theme';
+
+  function stored() {
+    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+  }
+  function save(v) {
+    try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch (e) {}
+  }
+  function apply(v) {
+    if (v) root.setAttribute('data-theme', v);
+    else root.removeAttribute('data-theme');
+    var dark = v === 'dark' || (!v && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    btn.textContent = dark ? 'Clair' : 'Sombre';
+    btn.setAttribute('aria-label', dark ? 'Passer au thème clair' : 'Passer au thème sombre');
+  }
+
+  apply(stored());
+  btn.addEventListener('click', function () {
+    var dark = root.getAttribute('data-theme') === 'dark'
+      || (!root.hasAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var next = dark ? 'light' : 'dark';
+    save(next);
+    apply(next);
+  });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+    if (!stored()) apply(null);
+  });
+
+  /* ---- sommaire : mise en évidence de la section courante ---- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  var targets = links
+    .map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); })
+    .filter(Boolean);
+
+  var current = null;
+  function spy() {
+    if (!targets.length) return;
+    var line = window.scrollY + window.innerHeight * 0.28;
+    var id = targets[0].id;
+    for (var i = 0; i < targets.length; i++) {
+      if (targets[i].offsetTop <= line) id = targets[i].id;
+    }
+    /* dernière section quand on atteint le bas de page */
+    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 4) {
+      id = targets[targets.length - 1].id;
+    }
+    if (id === current) return;
+    current = id;
+    links.forEach(function (a) { a.removeAttribute('aria-current'); });
+    if (byId[id]) byId[id].setAttribute('aria-current', 'true');
+  }
+
+  var last = 0;
+  function onScroll() {
+    var now = Date.now();
+    if (now - last < 80) return;
+    last = now;
+    spy();
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+
+  /* retour immédiat sur navigation par ancre, sans attendre le défilement */
+  function mark(id) {
+    if (!byId[id]) return;
+    current = id;
+    links.forEach(function (a) { a.removeAttribute('aria-current'); });
+    byId[id].setAttribute('aria-current', 'true');
+  }
+  links.forEach(function (a) {
+    a.addEventListener('click', function () { mark(a.getAttribute('href').slice(1)); });
+  });
+  window.addEventListener('hashchange', function () { mark(location.hash.slice(1)); });
+
+  if (location.hash) mark(location.hash.slice(1));
+  else spy();
+})();
+</script>
+</body>
+</html>
